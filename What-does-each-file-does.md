@@ -17,6 +17,18 @@ inventory      = hosts
 i.e. "hosts" file in same directory as ansible.cfg file  
 
 Directory: **group_vars**  
-This directory would keep group variables for inventory in host file. Name of the file need to match the group name define in host. It good way to separate out configuration from the host file. This project uses Windows and Linux group vars. You would find configuration information in windows.yml and linux.yml, since our group name were [windows] and [linux]
-
- 
+This directory would keep group variables for inventory in host file. Name of the file need to match the group name define in host. It good way to separate out configuration from the host file. This project uses Windows and Linux group vars. You would find configuration information in windows.yml and linux.yml, since our group name were [windows] and [linux]  
+  
+Directory: **roles**  
+This is the where the meat and potatoes lies. Here were the configuration of change are. roles directory could have following directories files, handlers, meta, templates, tasks, vars. You could read more about each directory function over this [link](https://www.digitalocean.com/community/tutorials/how-to-use-ansible-roles-to-abstract-your-infrastructure-environment#create-a-skeleton-playbook). In this project, I have just files and tasks.  
+  
+**files**: This directory contains regular files that need to be transferred to the hosts. I have use to copy msu installation and project code
+  
+**tasks**: This is most important part of the role. This contain tasks which playbook via roles refer. Each task directory need to contain **main.yml**. If task is complex, it could contain more yamls file which main.yml could reference. In this project, if you check the powershell5 role, it has two yaml file, rest of the roles, mostly it has just one yaml file (main.yml). main.yml contains the tasks for that role. 
+  
+File: **playbook.yml**
+This is the file, where everything get aggregated. It the entry point where ansible will look for all roles and it's corresponding task it need perform on target machine. It also get the target machines which it need to run this task against from the host node in playbook. Note, this file doesn't need to called playbook.yml, it would be named anything, e.g. prepdotnetcore.yml. You need to pass this to ansible-playbook command. Example, 
+$ ansible-playbook prepdotnetcore.yml
+  
+  
+This directory structure gives enough flexibility to manage medium to large tasks list. 
