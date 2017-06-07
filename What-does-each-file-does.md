@@ -1,4 +1,4 @@
-This page will explain the role of important files and directories in the Ansible project.
+This page will explain the role of important files in the Ansible project.
 
 Note, project structure is as per [Ansible recommended Directory structure](http://docs.ansible.com/ansible/playbooks_best_practices.html#directory-layout)
   
@@ -9,5 +9,11 @@ It the file where you would list **target** machine, where ansible would install
 Here in this project, window2 is as single machine with all credential information to connect to it. While, there is [windows] group which list just one IP. But, you can list multiple one below the other.  
 Same goes for the [linux] group, which target localhost, i.e. same machine where Ansible is running. Good part of grouping is, you can run fire same commands to one all machine in group. In Ansible terminology, this known as running the playbook against Inventory. Group machine has group variables, which is common set of properties to the group. In this project, these are declare in the **group_vars** directory. 
 By the way, the machine from which you would run ansible playbook is known as **[Control machine](http://docs.ansible.com/ansible/intro_installation.html#installing-the-control-machine)** in Ansible terminology.  
-You can find more information in Ansible documentation http://docs.ansible.com/ansible/intro_inventory.html
+You can find more information in Ansible documentation http://docs.ansible.com/ansible/intro_inventory.html  
+  
+File: **ansible.cfg**  
+This is ansible configuration file. In this project, I can't change much from the default configuration file which Ansible provides. I had copied the directory from /etc/ansible/** and got ansible.cfg along with host file. Default Ansible.cfg would point to /etc/ansible/, I change it to    
+inventory      = hosts  
+i.e. "hosts" file in same directory as ansible.cfg file  
+
 
