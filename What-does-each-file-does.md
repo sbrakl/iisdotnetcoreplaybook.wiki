@@ -16,4 +16,7 @@ This is ansible configuration file. In this project, I can't change much from th
 inventory      = hosts  
 i.e. "hosts" file in same directory as ansible.cfg file  
 
+Directory: **group_vars**  
+This directory would keep group variables for inventory in host file. Name of the file need to match the group name define in host. It good way to separate out configuration from the host file. This project uses Windows and Linux group vars. You would find configuration information in windows.yml and linux.yml, since our group name were [windows] and [linux]
 
+ 
